@@ -29,7 +29,7 @@ download = "workspace_client.shortcuts.drive:Download"
 dev = ["pytest>=9", "ruff>=0.17", "ty>=0.0.1"]
 
 [build-system]
-requires = ["uv_build>=0.12,<0.13"]
+requires = ["uv_build>=0.12,<0.15"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
