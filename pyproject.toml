@@ -1,0 +1,62 @@
+[project]
+name = "workspace-client"
+version = "0.1.0"
+description = "Call any Google Workspace API from Python or the shell, with no generated client"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "google-auth[requests]>=2.45,<3",
+    "platformdirs>=4,<5",
+]
+keywords = ["calendar", "command-line", "drive", "gmail", "google", "sheets", "workspace"]
+
+[project.scripts]
+workspace-client = "workspace_client.cli:main"
+
+[project.entry-points."workspace_client.sign_ins"]
+token = "workspace_client.sign_in:from_token"
+gcloud = "workspace_client.sign_in:from_gcloud"
+application-default = "workspace_client.sign_in:from_application_default"
+
+[project.entry-points."workspace_client.shortcuts"]
+send = "workspace_client.shortcuts.gmail:Send"
+upload = "workspace_client.shortcuts.drive:Upload"
+download = "workspace_client.shortcuts.drive:Download"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.17", "ty>=0.0.1"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config -m 'not network'"
+markers = ["network: asks Google for its descriptions of the APIs; needs no account"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "ANN", "ARG", "B", "C90", "D100", "D101", "D102", "D103", "D104", "E", "F", "I",
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PTH", "RUF", "SIM", "UP",
+]
+ignore = ["ANN401"] # Any is right where a foreign library gives it
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 8
+max-statements = 40
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN", "ARG", "D"]
+
+[tool.ty.terminal]
+error-on-warning = true
